@@ -162,6 +162,8 @@ ethtool -i <lan-iface>    # driver: <in-tree-driver> を確認
 
 ### 5.2 H3 確定後
 
+（2026-10-24 追記: v1.5.0 stable へ更新済み。判断と実施結果は 5.4 を参照）
+
 AdGuard CLI v1.4.13 の透過プロキシは `CLOSE-WAIT` を解放せず、
 待受キューが飽和すると新規 TCP を落とす。次のいずれかで回避する。
 
@@ -169,7 +171,7 @@ AdGuard CLI v1.4.13 の透過プロキシは `CLOSE-WAIT` を解放せず、
   待受キューの `Recv-Q` または `CLOSE-WAIT` 件数が閾値を
   超えたら `systemctl restart adguard-cli` を実行する。
 - 定期再起動: 1 日 1 回など、低頻度で再起動する。
-- 上流修正: AdGuard CLI へバグ報告する。stable は v1.4.13 だが、
+- 上流修正: AdGuard CLI へバグ報告する。当時の stable は v1.4.13 で、
   v1.5.0-rc.2（2026-10-08）が公開済み。v1.5.0-nightly.10
   （2026-10-21）は #125 を修正済みと release notes に記載。
   #136（defunct root helper）は 2026-08-01 に「次の nightly で
