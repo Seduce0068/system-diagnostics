@@ -1021,15 +1021,7 @@ mod tests {
 
     #[test]
     fn test_health_carrier_down() {
-        let snap = snapshot(
-            false,
-            Some("192.0.2.111"),
-            true,
-            false,
-            false,
-            false,
-            false,
-        );
+        let snap = snapshot(false, Some("192.0.2.111"), true, false, false, false, false);
         assert_eq!(snap.health(), Health::Down);
         assert!(snap.reason().contains("carrier-down"));
     }
@@ -1043,15 +1035,7 @@ mod tests {
 
     #[test]
     fn test_health_degraded_gateway_unreachable() {
-        let snap = snapshot(
-            true,
-            Some("192.0.2.111"),
-            true,
-            false,
-            false,
-            false,
-            false,
-        );
+        let snap = snapshot(true, Some("192.0.2.111"), true, false, false, false, false);
         assert_eq!(snap.health(), Health::Degraded);
         assert!(snap.reason().contains("gateway-unreachable"));
     }
@@ -1090,12 +1074,8 @@ mod tests {
 
     #[test]
     fn test_parse_default_gateway() {
-        let output =
-            "default via 192.0.2.1 dev enp4s0 proto dhcp src 192.0.2.111 metric 100 \n";
-        assert_eq!(
-            parse_default_gateway(output),
-            Some("192.0.2.1".to_string())
-        );
+        let output = "default via 192.0.2.1 dev enp4s0 proto dhcp src 192.0.2.111 metric 100 \n";
+        assert_eq!(parse_default_gateway(output), Some("192.0.2.1".to_string()));
         assert_eq!(parse_default_gateway(""), None);
     }
 
