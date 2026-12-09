@@ -30,6 +30,38 @@ impl SystemInterface for RealSystem {
             DiagnosticError::DiagnosticFailed(format!("Command '{}' failed: {}", program, e))
         })?;
 
+        if !output.status.success() {
+            let stderr = String::from_utf8_lossy(&output.stderr);
+            return Err(DiagnosticError::DiagnosticFailed(format!(
+                "Command '{}' exited with {}: {}",
+                program,
+                output.status,
+                stderr.trim()
+            )));
+        }
+
         Ok(String::from_utf8_lossy(&output.stdout).to_string())
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn test_run_command_success() {
+        let sys = RealSystem;
+        let result = sys.run_command("sh", &["-c", "printf ok"]);
+        assert!(result.is_ok());
+        assert_eq!(result.unwrap(), "ok");
+    }
+
+    #[test]
+    fn test_run_command_nonzero_exit_returns_err() {
+        let sys = RealSystem;
+        let result = sys.run_command("sh", &["-c", "echo failed >&2; exit 1"]);
+        assert!(result.is_err());
+        let err = result.unwrap_err().to_string();
+        assert!(err.contains("failed"), "unexpected error: {}", err);
     }
 }
